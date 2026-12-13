@@ -27,7 +27,7 @@ public class MutexProblem {
             return myInstance;
         }
 
-        public synchronized void log(String text) {
+        public void log(String text) {
 //            LogEvent event = new LogEvent(text);
 //            event.begin();
             // Do logging here
