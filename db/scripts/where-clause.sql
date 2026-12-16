@@ -18,6 +18,15 @@ select e.first_name, e.last_name
 from employees e 
 where e.employee_id = 123
 
+--QUERY PLAN                                                                                                                  |
+------------------------------------------------------------------------------------------------------------------------------+
+--Index Scan using employees_pk on employees e  (cost=0.29..8.30 rows=1 width=10) (actual time=0.328..0.331 rows=2.00 loops=1)|
+--  Index Cond: (employee_id = '123'::numeric)                                                                                |
+--  Index Searches: 1                                                                                                         |
+--  Buffers: shared hit=3 read=1                                                                                              |
+--Planning Time: 0.105 ms                                                                                                     |
+--Execution Time: 0.372 ms                                                                                                    |
+
 --QUERY PLAN                                                                                                       
 -------------------------------------------------------------------------------------------------------------------
 --Index Scan using employees_pk on employees e  (cost=0.29..8.30 rows=1 width=10) (actual time=0.046..0.049 rows=2.
