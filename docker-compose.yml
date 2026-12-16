@@ -1,0 +1,34 @@
+services:
+  db:
+    build:
+      context: .               # db/Dockerfile copies ./db/scripts/..., so context is the project root
+      dockerfile: db/Dockerfile
+    ports:
+      - "5433:5432"            # 5433 on the host: a local Windows Postgres already owns 5432
+    volumes:
+      - pgdata:/var/lib/postgresql   # Postgres 18 images use the parent dir, not .../data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d mydb"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      args:
+        MAIN_CLASS: lab.performance_experiment.ConnectionContention
+    ports:
+      - "8080:8080"
+    environment:
+      # Inside the compose network the DB is reached by service name on its internal port.
+      # These override the values in the .properties files.
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/mydb
+      SPRING_DATASOURCE_USERNAME: user
+      SPRING_DATASOURCE_PASSWORD: password
+    depends_on:
+      db:
+        condition: service_healthy   # wait until Postgres (and the init script) is ready
+
+volumes:
+  pgdata:
