@@ -1,5 +1,7 @@
-package lab.performance_experiment.model;
+package lab.performance_experiment.repository;
 
+import lab.performance_experiment.model.Employee;
+import lab.performance_experiment.model.EmployeeId;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
