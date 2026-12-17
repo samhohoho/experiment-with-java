@@ -15,11 +15,15 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- -Xlog:gc*:file=./gc-logs/memory-leak.log
+ -Xlog:gc*:file=./gc-logs/rest-heap-exhaustion.log
  -XX:StartFlightRecording=filename=./recordings/rest-heap-exhaustion.jfr,dumponexit=true
  */
 @SpringBootConfiguration
-@EnableAutoConfiguration
+@EnableAutoConfiguration(excludeName = {
+        "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration",
+        "org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration",
+        "org.springframework.boot.data.jpa.autoconfigure.DataJpaRepositoriesAutoConfiguration"
+})
 @RestController
 @RequestMapping("/api/heap")
 public class RestHeapExhaustion {
