@@ -4,6 +4,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDate;
 
@@ -27,6 +29,7 @@ public class Employee {
     private String phoneNumber;
 
     /** CHAR(1000) filler column that widens each row; Postgres pads it with spaces. */
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "junk", columnDefinition = "CHAR(1000)")
     private String junk;
 
