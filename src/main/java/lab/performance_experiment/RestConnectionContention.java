@@ -20,6 +20,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ -Xlog:gc*:file=./gc-logs/rest-conn-contention/rest-conn-contention.log
+ -XX:StartFlightRecording=filename=./recordings/rest-conn-contention.jfr,dumponexit=true
+ */
 @SpringBootConfiguration
 @EnableAutoConfiguration
 @RestController
@@ -52,9 +56,8 @@ public class RestConnectionContention {
 //    }
 
     // Example: GET /api/pool/contend/1?holdMs=2000&usePgSleep=false
-    @GetMapping("/contend/")
+    @GetMapping("/contend")
     public ResponseEntity<Map<String, Object>> contend(
-            @PathVariable Long id,
             @RequestParam(defaultValue = "2000") long holdMs,
             @RequestParam(defaultValue = "false") boolean usePgSleep) {
         long start = System.currentTimeMillis();
