@@ -19,11 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
  -XX:StartFlightRecording=filename=./recordings/rest-heap-exhaustion.jfr,dumponexit=true
  */
 @SpringBootConfiguration
-@EnableAutoConfiguration(excludeName = {
-        "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration",
-        "org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration",
-        "org.springframework.boot.data.jpa.autoconfigure.DataJpaRepositoriesAutoConfiguration"
-})
+@EnableAutoConfiguration
 @RestController
 @RequestMapping("/api/heap")
 public class RestHeapExhaustion {
@@ -32,7 +28,13 @@ public class RestHeapExhaustion {
     private static final List<Product> RETAINED_PRODUCTS = new CopyOnWriteArrayList<>();
 
     public static void main(String[] args) {
-        SpringApplication.run(RestHeapExhaustion.class, args);
+        // No DB needed here: skip DataSource/JPA setup for this launch only
+        SpringApplication app = new SpringApplication(RestHeapExhaustion.class);
+        app.setDefaultProperties(java.util.Map.of("spring.autoconfigure.exclude",
+                "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration,"
+                        + "org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration,"
+                        + "org.springframework.boot.data.jpa.autoconfigure.DataJpaRepositoriesAutoConfiguration"));
+        app.run(args);
     }
 
     // Trigger concurrent requests against this endpoint (e.g., via k6, wrk, JMeter, or curl loop)
