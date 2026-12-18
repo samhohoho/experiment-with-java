@@ -48,3 +48,22 @@ where upper(e.last_name) like 'WIN%'
 --  Buffers: shared hit=6
 --Planning Time: 0.619 ms
 --Execution Time: 121.632 ms
+
+--Gather  (cost=1000.42..6384.88 rows=5020 width=15) (actual time=1.023..11.655 rows=20.00 loops=1)
+--  Workers Planned: 1
+--  Workers Launched: 1
+--  Buffers: shared hit=1595
+--  ->  Nested Loop Left Join  (cost=0.42..4882.88 rows=2953 width=15) (actual time=0.306..1.877 rows=10.00 loops=2)
+--        Buffers: shared hit=1595
+--        ->  Parallel Seq Scan on employees e  (cost=0.00..1660.24 rows=29 width=9) (actual time=0.274..1.832 rows=0.50 loops=2)
+--              Filter: (upper((last_name)::text) ~~ 'WIN%'::text)
+--              Rows Removed by Filter: 5000
+--              Buffers: shared hit=1572
+--        ->  Index Scan using idx_sales_emp on sales s  (cost=0.42..110.86 rows=27 width=15) (actual time=0.058..0.080 rows=20.00 loops=1)
+--              Index Cond: ((subsidiary_id = e.subsidiary_id) AND (employee_id = e.employee_id))
+--              Index Searches: 1
+--              Buffers: shared hit=23
+--Planning:
+--  Buffers: shared hit=6
+--Planning Time: 0.501 ms
+--Execution Time: 11.737 ms
